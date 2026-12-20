@@ -32,6 +32,7 @@ namespace BSPGenerationTools
         M4,
         M55,
         M7,
+        M85,
         A35,
         A7,
         R4,
@@ -1032,6 +1033,12 @@ namespace BSPGenerationTools
                     coreName = "M7";
                     freertosPort = "CM7/r0p1";
                     break;
+                case CortexCore.M85:
+                    family.CompilationFlags.COMMONFLAGS = "-mcpu=cortex-m85 -mthumb";
+                    family.CompilationFlags.PreprocessorMacros = new string[] { "ARM_MATH_CM85" };
+                    coreName = "M85";
+                    freertosPort = "CM85_NTZ/non_secure";
+                    break;
                 case CortexCore.R4:
                     family.CompilationFlags.COMMONFLAGS = "-mcpu=cortex-r4 -mthumb";
                     family.CompilationFlags.PreprocessorMacros = new string[] { "ARM_MATH_CR4" };
@@ -1675,6 +1682,8 @@ namespace BSPGenerationTools
                     return CortexCore.M4;
                 case "Cortex-M55":
                     return CortexCore.M55;
+                case "Cortex-M85":
+                    return CortexCore.M85;
                 case "Cortex-M7":
                     fpu = FPUType.DP;
                     return CortexCore.M7;

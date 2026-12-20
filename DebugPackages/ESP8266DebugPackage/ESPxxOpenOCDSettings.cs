@@ -133,7 +133,7 @@ namespace ESP8266DebugPackage
                 if (Device.Items.Length > 0)
                     ResetToDefaultDevice();
                 else
-                    Device.SelectedItem = new ScriptSelector<QuickSetupDatabase.TargetDeviceFamily>.Item { Script = isESP32 ? "target/esp32.cfg" : "target/esp8266.cfg" };
+                    Device.SelectedItem = new ScriptSelector<QuickSetupDatabase.TargetDeviceFamily>.Item(OpenOCDEntryIcon.Device) { Script = isESP32 ? "target/esp32.cfg" : "target/esp8266.cfg" };
             }
 
             if (settings == null)

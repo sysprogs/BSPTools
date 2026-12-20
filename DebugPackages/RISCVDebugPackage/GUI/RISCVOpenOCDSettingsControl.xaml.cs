@@ -59,7 +59,7 @@ namespace RISCVDebugPackage.GUI
         {
             try
             {
-                ((sender as FrameworkElement).DataContext as OpenOCDSettingsEditor.IBrowseableScriptSelector)?.Browse();
+                ((sender as FrameworkElement).DataContext as OpenOCDSettingsEditor.IBrowseableScriptSelector)?.Browse(null);
             }
             catch (Exception ex)
             {
